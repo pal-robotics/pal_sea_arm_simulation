@@ -12,22 +12,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from dataclasses import dataclass
+import os
+
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.substitutions import LaunchConfiguration
 from launch.actions import DeclareLaunchArgument, SetLaunchConfiguration
 from launch.actions import OpaqueFunction
 from launch.conditions import IfCondition
-from launch_pal.include_utils import include_scoped_launch_py_description
+from launch.substitutions import LaunchConfiguration
 from launch_pal.arg_utils import LaunchArgumentsBase
+from launch_pal.include_utils import include_scoped_launch_py_description
 from launch_pal.robot_arguments import CommonArgs
-from pal_sea_arm_description.launch_arguments import SEAArmArgs
-from ament_index_python.packages import get_package_share_directory
-
 from launch_ros.actions import Node
-
-
-from dataclasses import dataclass
-import os
+from pal_sea_arm_description.launch_arguments import SEAArmArgs
 
 
 @dataclass(frozen=True)
@@ -71,14 +69,14 @@ def declare_actions(launch_description: LaunchDescription, launch_args: LaunchAr
     robot_bringup = include_scoped_launch_py_description(
         pkg_name='pal_sea_arm_bringup', paths=['launch', 'pal_sea_arm_bringup.launch.py'],
         launch_arguments={
-            "use_sim_time": LaunchConfiguration("use_sim_time"),
-            "arm_type": launch_args.arm_type,
-            "ft_sensor": launch_args.ft_sensor,
-            "end_effector": launch_args.end_effector,
-            "wrist_model": launch_args.wrist_model,
-            "sim_type": LaunchConfiguration("sim_type"),
-            "mj_control": LaunchConfiguration("mj_control"),
-            "world_name": launch_args.world_name,
+            'use_sim_time': LaunchConfiguration('use_sim_time'),
+            'arm_type': launch_args.arm_type,
+            'ft_sensor': launch_args.ft_sensor,
+            'end_effector': launch_args.end_effector,
+            'wrist_model': launch_args.wrist_model,
+            'sim_type': LaunchConfiguration('sim_type'),
+            'mj_control': LaunchConfiguration('mj_control'),
+            'world_name': launch_args.world_name,
             })
 
     launch_description.add_action(robot_bringup)
@@ -87,25 +85,25 @@ def declare_actions(launch_description: LaunchDescription, launch_args: LaunchAr
         pkg_name='pal_sea_arm_moveit_config',
         paths=['launch', 'move_group.launch.py'],
         launch_arguments={
-            "ft_sensor": launch_args.ft_sensor,
-            "end_effector": launch_args.end_effector,
-            "wrist_model": launch_args.wrist_model,
-            "arm_type": launch_args.arm_type,
-            "use_sim_time": LaunchConfiguration("use_sim_time")},
-        condition=IfCondition(LaunchConfiguration("moveit")))
+            'ft_sensor': launch_args.ft_sensor,
+            'end_effector': launch_args.end_effector,
+            'wrist_model': launch_args.wrist_model,
+            'arm_type': launch_args.arm_type,
+            'use_sim_time': LaunchConfiguration('use_sim_time')},
+        condition=IfCondition(LaunchConfiguration('moveit')))
 
     launch_description.add_action(move_group)
 
     # Launch the conversion node
     def converter_node_setup(context, *args, **kwargs):
         args_list = [
-            "-p", "mujoco_robot_description",
-            "--no-fuse"
+            '-p', 'mujoco_robot_description',
+            '--no-fuse'
         ]
         return [Node(
-            package="mujoco_ros2_control",
-            executable="robot_description_to_mjcf.sh",
-            output="both",
+            package='mujoco_ros2_control',
+            executable='robot_description_to_mjcf.sh',
+            output='both',
             emulate_tty=True,
             arguments=args_list,
         )]
@@ -115,7 +113,7 @@ def declare_actions(launch_description: LaunchDescription, launch_args: LaunchAr
     # Mujoco Ros2 Control Simulation
     def control_node_setup(context, *args, **kwargs):
         parameters = [
-            {"use_sim_time": LaunchConfiguration("use_sim_time")},
+            {'use_sim_time': LaunchConfiguration('use_sim_time')},
         ]
         # FTS gravity compensation only if the wrist has a force/torque sensor:
         # the plugin fails to load if the sensor is not in the model
@@ -134,9 +132,9 @@ def declare_actions(launch_description: LaunchDescription, launch_args: LaunchAr
                 print('No FTS gravity compensation for the wrist: '
                       f'{os.path.basename(config_file)} not found')
         return [Node(
-            package="mujoco_ros2_control",
-            executable="ros2_control_node",
-            output="both",
+            package='mujoco_ros2_control',
+            executable='ros2_control_node',
+            output='both',
             parameters=parameters,
         )]
 
