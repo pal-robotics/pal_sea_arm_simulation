@@ -11,10 +11,14 @@
 
   <buildtool_depend>ament_cmake_auto</buildtool_depend>
 
-  <exec_depend>gazebo_plugins</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == humble">gazebo_ros</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == humble">gazebo_ros2_control</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == humble">gazebo_plugins</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == humble">gz-sensors6</exec_depend>
+  <exec_depend condition="$ROS_DISTRO != humble">gz_sensors_vendor</exec_depend>
+  
   <exec_depend>pal_gazebo_worlds</exec_depend>
   <exec_depend>gz_ros2_control</exec_depend>
-  <exec_depend>gz-sensors6</exec_depend>
   <exec_depend>ros_gz_bridge</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
   <!-- <exec_depend>pal_hardware_gazebo</exec_depend> -->
@@ -26,8 +30,6 @@
   <exec_depend>launch_pal</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>launch</exec_depend>
-  <exec_depend>gazebo_ros</exec_depend>
-  <exec_depend>gazebo_ros2_control</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
