@@ -2,6 +2,13 @@
 Changelog for package pal_sea_arm_gazebo
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* gazebo dep for cadmium
+* removed unused dep
+* formatting prob for conversion
+* Contributors: michelacavuoto
+
 1.1.6 (2026-11-18)
 ------------------
 * Bump cmake_minimum_required to 3.10

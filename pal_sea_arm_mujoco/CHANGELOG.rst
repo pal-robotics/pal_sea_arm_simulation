@@ -2,6 +2,11 @@
 Changelog for package pal_sea_arm_mujoco
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* formatting prob for conversion
+* Contributors: michelacavuoto
+
 1.1.6 (2026-11-18)
 ------------------
 * Bump cmake_minimum_required to 3.10
