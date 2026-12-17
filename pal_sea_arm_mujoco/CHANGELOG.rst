@@ -2,8 +2,8 @@
 Changelog for package pal_sea_arm_mujoco
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.1.8 (2026-12-17)
+------------------
 * add readme
 * Contributors: Francesco D'Orazio
 
