@@ -2,6 +2,11 @@
 Changelog for package pal_sea_arm_mujoco
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* add readme
+* Contributors: Francesco D'Orazio
+
 1.1.7 (2026-12-14)
 ------------------
 * formatting prob for conversion
